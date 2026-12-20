@@ -48,12 +48,6 @@ const recipes = {
     }
 };
 
-// Remove measurements from ingredient names
-
-function cleanIngredientName(ingredient) {
-    return ingredient.replace(/\s*\([^)]*\)/g, "");
-}
-
 // list
 
 function makeGroceryList(selectedRecipes) {
