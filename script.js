@@ -48,6 +48,11 @@ const recipes = {
     }
 };
 
+// Remove measurements from ingredient names
+
+function cleanIngredientName(ingredient) {
+    return ingredient.replace(/\s*\([^)]*\)/g, "");
+}
 
 // list
 
@@ -153,7 +158,7 @@ generateButton.addEventListener("click", function () {
 
         const ingredientName = document.createElement("span");
         ingredientName.textContent =
-            `${quantity} ${ingredient}`;
+            `${quantity} ${cleanIngredientName(ingredient)}`;
 
         checkbox.addEventListener("change", function () {
             item.classList.toggle("checked", checkbox.checked);
