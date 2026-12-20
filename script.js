@@ -123,7 +123,7 @@ generateButton.addEventListener("click", function () {
     if (selectedRecipes.length === 0) {
 
         const message = document.createElement("p");
-        message.textContent = "Please select at least one recipe!";
+        message.textContent = "No recipes selected.";
         message.classList.add("error-message");
 
         groceryResults.appendChild(message);
