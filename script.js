@@ -1,0 +1,226 @@
+
+// RECIPE DATABASE
+
+const recipes = {
+    "Ricotta Pasta": {
+        "butter (tbsp)": 2,
+        "onions": 1,
+        "garlic cloves": 2,
+        "chilli oil (tbsp)": 1,
+        "tomato paste (tbsp)": 1,
+        "tomato sauce (cans)": 0.5,
+        "pasta (cups)": 2,
+        "broth (cups)": 2,
+        "ricotta (tbsp)": 4,
+        "cream (cups)": 0.25
+    },
+
+    "Miso Salmon": {
+        "salmon (filets)": 3,
+        "miso paste (tbsp)": 3,
+        "soy sauce (tbsp)": 2,
+        "brown sugar (tbsp)": 2,
+        "vinegar (tbsp)": 1,
+        "sesame oil (tsp)": 1
+    },
+
+    "Hot Honey Paneer": {
+        "paneer (blocks)": 1,
+        "honey (tbsp)": 6,
+        "chilli oil (tbsp)": 3,
+        "sriracha (tsp)": 1
+    },
+
+    "Garlic Steak Bites": {
+        "steaks": 1,
+        "butter (tbsp)": 2,
+        "garlic cloves": 2
+    },
+
+    "Gochujang Pasta": {
+        "garlic cloves": 2,
+        "onions": 1,
+        "mushrooms (cups)": 2,
+        "butter (tbsp)": 2,
+        "gochujang paste (tbsp)": 3,
+        "cream (cups)": 1,
+        "pasta (cups)": 2
+    }
+};
+
+
+// 1. GENERATE GROCERY LIST
+
+function makeGroceryList(selectedRecipes) {
+
+    const groceryList = {};
+
+    for (const recipe of selectedRecipes) {
+
+        const ingredients = recipes[recipe];
+
+        for (const [ingredient, quantity] of
+            Object.entries(ingredients)) {
+
+            groceryList[ingredient] =
+                (groceryList[ingredient] || 0) + quantity;
+        }
+    }
+
+    return groceryList;
+}
+
+
+// 2. GET HTML ELEMENTS
+
+const recipeList = document.getElementById("recipe-list");
+const generateButton = document.getElementById("generate-list");
+const clearButton = document.getElementById("clear-list");
+const groceryResults = document.getElementById("grocery-results");
+
+
+// 3. GENERATE RECIPE CHECKBOXES
+
+Object.keys(recipes).forEach(recipe => {
+
+    const label = document.createElement("label");
+    label.classList.add("recipe-option");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.value = recipe;
+    checkbox.name = "recipes";
+
+    const recipeName = document.createElement("span");
+    recipeName.textContent = recipe;
+
+    label.appendChild(checkbox);
+    label.appendChild(recipeName);
+
+    recipeList.appendChild(label);
+
+});
+
+
+// 4. GENERATE GROCERY LIST WHEN BUTTON IS CLICKED
+
+generateButton.addEventListener("click", function () {
+
+    // Get all selected recipes
+
+    const selectedRecipes = Array.from(
+        recipeList.querySelectorAll("input:checked")
+    ).map(checkbox => checkbox.value);
+
+
+    // Clear previous results
+
+    groceryResults.innerHTML = "";
+
+
+    // Check if any recipes were selected
+
+    if (selectedRecipes.length === 0) {
+
+        const message = document.createElement("p");
+        message.textContent = "Please select at least one recipe!";
+        message.classList.add("error-message");
+
+        groceryResults.appendChild(message);
+
+        return;
+    }
+
+
+    // Generate combined grocery list
+
+    const groceryList = makeGroceryList(selectedRecipes);
+
+
+    // Display number of selected recipes
+
+    const summary = document.createElement("p");
+    summary.classList.add("list-summary");
+
+    summary.textContent =
+        `Ingredients needed for ${selectedRecipes.length} recipe(s):`;
+
+    groceryResults.appendChild(summary);
+
+
+    // Create grocery list
+
+    const list = document.createElement("ul");
+    list.classList.add("grocery-list");
+
+
+    for (const [ingredient, quantity] of
+        Object.entries(groceryList)) {
+
+        const item = document.createElement("li");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+
+        const ingredientName = document.createElement("span");
+        ingredientName.textContent =
+            `${quantity} ${ingredient}`;
+
+        checkbox.addEventListener("change", function () {
+            item.classList.toggle("checked", checkbox.checked);
+        });
+
+        item.appendChild(checkbox);
+        item.appendChild(ingredientName);
+
+        list.appendChild(item);
+    }
+
+
+    groceryResults.appendChild(list);
+
+
+    // Display selected recipes
+
+    const selectedHeading = document.createElement("h3");
+    selectedHeading.textContent = "Selected Recipes";
+
+    groceryResults.appendChild(selectedHeading);
+
+    const selectedList = document.createElement("ul");
+
+    selectedRecipes.forEach(recipe => {
+
+        const item = document.createElement("li");
+        item.textContent = recipe;
+
+        selectedList.appendChild(item);
+
+    });
+
+    groceryResults.appendChild(selectedList);
+
+});
+
+
+// 5. CLEAR GROCERY LIST AND SELECTIONS
+
+clearButton.addEventListener("click", function () {
+
+    // Uncheck all recipes
+
+    recipeList.querySelectorAll("input").forEach(checkbox => {
+        checkbox.checked = false;
+    });
+
+    // Clear grocery list display
+
+    groceryResults.innerHTML = "";
+
+    const message = document.createElement("p");
+    message.textContent = "Your grocery list will appear here.";
+    message.classList.add("placeholder");
+
+    groceryResults.appendChild(message);
+
+});
