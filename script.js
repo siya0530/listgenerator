@@ -49,7 +49,7 @@ const recipes = {
 };
 
 
-// 1. GENERATE GROCERY LIST
+// list
 
 function makeGroceryList(selectedRecipes) {
 
@@ -71,7 +71,7 @@ function makeGroceryList(selectedRecipes) {
 }
 
 
-// 2. GET HTML ELEMENTS
+// html elements
 
 const recipeList = document.getElementById("recipe-list");
 const generateButton = document.getElementById("generate-list");
@@ -79,7 +79,7 @@ const clearButton = document.getElementById("clear-list");
 const groceryResults = document.getElementById("grocery-results");
 
 
-// 3. GENERATE RECIPE CHECKBOXES
+// checkboxes
 
 Object.keys(recipes).forEach(recipe => {
 
@@ -102,7 +102,7 @@ Object.keys(recipes).forEach(recipe => {
 });
 
 
-// 4. GENERATE GROCERY LIST WHEN BUTTON IS CLICKED
+// generate list
 
 generateButton.addEventListener("click", function () {
 
@@ -179,31 +179,10 @@ generateButton.addEventListener("click", function () {
 
     groceryResults.appendChild(list);
 
-
-    // Display selected recipes
-
-    const selectedHeading = document.createElement("h3");
-    selectedHeading.textContent = "Selected Recipes";
-
-    groceryResults.appendChild(selectedHeading);
-
-    const selectedList = document.createElement("ul");
-
-    selectedRecipes.forEach(recipe => {
-
-        const item = document.createElement("li");
-        item.textContent = recipe;
-
-        selectedList.appendChild(item);
-
-    });
-
-    groceryResults.appendChild(selectedList);
-
 });
 
 
-// 5. CLEAR GROCERY LIST AND SELECTIONS
+// clear
 
 clearButton.addEventListener("click", function () {
 
