@@ -100,6 +100,16 @@ Object.keys(recipes).forEach(recipe => {
 
 });
 
+function cleanIngredientName(ingredient) {
+
+    const match = ingredient.match(/^(.*?)\s*\((.*?)\)$/);
+
+    if (match) {
+        return `${match[2]} ${match[1]}`;
+    }
+
+    return ingredient;
+}
 
 // generate list
 
