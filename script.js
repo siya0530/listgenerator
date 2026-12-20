@@ -135,18 +135,7 @@ generateButton.addEventListener("click", function () {
     // Generate combined grocery list
 
     const groceryList = makeGroceryList(selectedRecipes);
-
-
-    // Display number of selected recipes
-
-    const summary = document.createElement("p");
-    summary.classList.add("list-summary");
-
-    summary.textContent =
-        `Ingredients needed for ${selectedRecipes.length} recipe(s):`;
-
-    groceryResults.appendChild(summary);
-
+    
 
     // Create grocery list
 
